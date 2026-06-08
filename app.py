@@ -3,6 +3,14 @@ import psycopg2
 from flask import Flask, request, redirect
 
 app = Flask(__name__)
+
+DATABASE_URL = os.environ.get('DATABASE_URL')
+
+def get_db_connection():
+    conn = psycopg2.connect(DATABASE_URL)
+    return conn
+
+# ✅ init_db doit être APRÈS get_db_connection
 def init_db():
     conn = get_db_connection()
     cur = conn.cursor()
@@ -20,15 +28,11 @@ def init_db():
     cur.close()
     conn.close()
 
-# Appeler au démarrage
+# ✅ Appeler init_db APRÈS sa définition
 init_db()
 
+# ... reste du code (HTML, routes, etc.)
 
-DATABASE_URL = os.environ.get('DATABASE_URL')
-
-def get_db_connection():
-    conn = psycopg2.connect(DATABASE_URL)
-    return conn
 
 HTML_HEADER = """
 <!DOCTYPE html>
