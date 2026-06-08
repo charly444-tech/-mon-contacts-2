@@ -1,0 +1,7 @@
+# Ignorer tout sauf nos fichiers
+*
+!app.py
+!requirements.txt
+!init_db.py
+!.gitignore
+
